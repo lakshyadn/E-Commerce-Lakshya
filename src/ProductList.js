@@ -9,7 +9,10 @@ const ProductList = () => {
   const [stockFilter, setStockFilter] = useState('');
 
   useEffect(() => {
-    axios.get('http://localhost:5283/api/products')
+    const token = localStorage.getItem('token');
+    axios.get('http://localhost:5283/api/products', {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined
+    })
       .then(response => {
         setProducts(response.data);
       })

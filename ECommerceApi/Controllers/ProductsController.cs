@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using EcommerceApi.Data;
 using EcommerceApi.Models;
 
@@ -35,7 +36,8 @@ namespace EcommerceApi.Controllers
         }
 
         // POST: api/products
-        [HttpPost]
+            [HttpPost]
+            [Authorize]
         public IActionResult AddProduct([FromBody] Product product)
         {
             _context.Products.Add(product);
@@ -44,7 +46,8 @@ namespace EcommerceApi.Controllers
         }
 
         // PUT: api/products/{id}
-        [HttpPut("{id}")]
+            [HttpPut("{id}")]
+            [Authorize]
         public IActionResult UpdateProduct(int id, [FromBody] Product updatedProduct)
         {
             var product = _context.Products.Find(id);
@@ -60,7 +63,8 @@ namespace EcommerceApi.Controllers
         }
 
         // DELETE: api/products/{id}
-        [HttpDelete("{id}")]
+            [HttpDelete("{id}")]
+            [Authorize]
         public IActionResult DeleteProduct(int id)
         {
             var product = _context.Products.Find(id);
